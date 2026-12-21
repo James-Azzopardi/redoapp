@@ -60,12 +60,17 @@ const followStages = [
     <section class="hero" aria-labelledby="hero-title">
       <div class="site-container hero__grid">
         <div class="hero__copy">
-          <h1 id="hero-title">Make next time <span class="hero-highlight">easier.</span></h1>
+          <h1 id="hero-title">
+            <span>Make</span>
+            <span>next time</span>
+            <span class="hero-highlight">easier.</span>
+          </h1>
           <p class="hero__description">{heroDescription}</p>
           <div class="hero__actions">
-            <a class="button-primary" href="#features">See how it works</a>
-            <p class="hero__support">Made for iPhone and iPad</p>
+            <a class="button-primary hero__download" href={appStoreUrl}>Download Redo</a>
+            <a class="hero__secondary" href="#features">See how it works</a>
           </div>
+          <p class="hero__support">Available on iPhone and iPad</p>
         </div>
 
         <div class="hero__visual" aria-label="Redo on iPad and iPhone">

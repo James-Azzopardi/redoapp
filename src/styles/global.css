@@ -120,9 +120,13 @@ body {
 }
 
 .hero h1 {
-  max-width: 8ch;
+  max-width: 9ch;
   font-size: clamp(3.7rem, 7.5vw, 6.5rem);
   line-height: 0.96;
+}
+
+.hero h1 span {
+  display: block;
 }
 
 .hero-highlight {
@@ -140,7 +144,6 @@ body {
   flex-wrap: wrap;
   align-items: center;
   gap: var(--space-md) var(--space-lg);
-  margin-top: var(--space-sm);
 }
 
 .button-primary {
@@ -183,13 +186,49 @@ body {
   transform: none;
 }
 
-.site-nav__download {
+.site-nav a.site-nav__download {
   min-height: 44px;
   padding-inline: var(--space-lg);
   font-size: var(--text-sm);
+  font-weight: 600;
+  border-color: var(--color-paper);
+  border-radius: 16px;
+  background: var(--color-paper);
+  color: var(--color-ink);
+  text-decoration: none;
+}
+
+.site-nav a.site-nav__download:hover {
+  border-color: var(--color-accent);
+  background: var(--color-accent);
+  color: var(--color-ink);
+}
+
+.hero__download {
+  min-height: 48px;
+  padding-inline: clamp(1.5rem, 3vw, 2.5rem);
+  border-radius: 16px;
+  font-size: var(--text-lg);
+  font-weight: 600;
+}
+
+.hero__secondary {
+  color: var(--color-paper);
+  font-size: var(--text-lg);
+  font-weight: 500;
+  text-decoration: underline;
+  text-underline-offset: 0.22em;
+  transition:
+    color var(--dur-short) var(--ease-out),
+    text-decoration-color var(--dur-short) var(--ease-out);
+}
+
+.hero__secondary:hover {
+  color: var(--color-accent);
 }
 
 .hero__support {
+  margin-top: calc(var(--space-md) * -1);
   color: var(--color-ink-muted);
   font-size: var(--text-sm);
 }
@@ -1020,6 +1059,15 @@ body {
     font-size: clamp(3.4rem, 15vw, 5.4rem);
   }
 
+  .hero__download {
+    min-height: 3.5rem;
+    font-size: var(--text-md);
+  }
+
+  .hero__secondary {
+    font-size: var(--text-md);
+  }
+
   .hero__visual {
     height: clamp(320px, 85vw, 540px);
   }
@@ -1144,14 +1192,32 @@ body {
     gap: var(--space-sm);
   }
 
-  .site-nav__download {
+  .site-nav a.site-nav__download {
     padding-inline: var(--space-md);
   }
 }
 
 @media (max-width: 30rem) {
+  .site-header__inner {
+    gap: var(--space-xs);
+  }
+
+  .brand {
+    gap: var(--space-xs);
+    font-size: 1.7rem;
+  }
+
   .site-nav__privacy {
     display: none;
+  }
+
+  .site-nav {
+    gap: var(--space-xs);
+  }
+
+  .site-nav a.site-nav__download {
+    padding-inline: var(--space-sm);
+    font-size: var(--text-xs);
   }
 }
 
