@@ -1,0 +1,77 @@
+---
+interface Props {
+  href?: string;
+}
+
+const { href } = Astro.props;
+---
+
+<section
+  class="feature-band download-section"
+  id="download"
+  aria-labelledby="download-title"
+>
+  <svg
+    class="download-section__ornament"
+    viewBox="0 0 2000 667"
+    preserveAspectRatio="none"
+    aria-hidden="true"
+  >
+    <g fill="none" stroke="currentColor" stroke-width="1.5">
+      <path d="M-40 52C190 80 308 92 354 160c46 68 34 142-12 247-45 104-88 143-382 202" />
+      <path d="M-40 83C174 108 285 119 327 177c43 60 30 131-14 230-42 96-83 131-353 187" />
+      <path d="M-40 116C156 137 263 147 301 194c39 50 27 116-15 208-39 87-78 119-326 169" />
+      <path d="M2040 52C1810 80 1692 92 1646 160c-46 68-34 142 12 247 45 104 88 143 382 202" />
+      <path d="M2040 83C1826 108 1715 119 1673 177c-43 60-30 131 14 230 42 96 83 131 353 187" />
+      <path d="M2040 116C1844 137 1737 147 1699 194c-39 50-27 116 15 208 39 87 78 119 326 169" />
+    </g>
+  </svg>
+
+  <div class="site-container download-section__inner">
+    <img
+      class="download-section__mark"
+      src="/assets/brand/app-icon.jpg"
+      alt="Redo app icon"
+      width="1024"
+      height="1024"
+      loading="eager"
+      fetchpriority="high"
+      decoding="async"
+    />
+
+    <h2 id="download-title">Make next time easier.</h2>
+    <p class="download-section__copy">
+      Keep your step-by-step guides handy on iPhone and iPad.
+    </p>
+
+    {
+      href ? (
+        <a
+          class="download-section__badge"
+          href={href}
+          aria-label="Download Redo on the App Store"
+        >
+          <img
+            src="/assets/brand/app-store-badge.svg"
+            alt="Download on the App Store"
+            width="119.664"
+            height="40"
+            loading="lazy"
+            decoding="async"
+          />
+        </a>
+      ) : (
+        <span class="download-section__badge download-section__badge--disabled">
+          <img
+            src="/assets/brand/app-store-badge.svg"
+            alt="Download on the App Store"
+            width="119.664"
+            height="40"
+            loading="lazy"
+            decoding="async"
+          />
+        </span>
+      )
+    }
+  </div>
+</section>

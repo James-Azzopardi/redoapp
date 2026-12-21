@@ -1,8 +1,10 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import BenefitRail from '../components/BenefitRail.astro';
+import DownloadSection from '../components/DownloadSection.astro';
 import Walkthrough from '../components/Walkthrough.astro';
 import { mockups } from '../data/screenshots';
+import { appStoreUrl } from '../data/site';
 
 const title = 'Redo — Save repeatable processes on iPhone and iPad';
 const description = 'Save repeatable processes with steps, photos, timers and reminders on iPhone and iPad. Redo helps you remember how to do things that come around again.';
@@ -92,10 +94,11 @@ const followStages = [
         </div>
       </div>
 
-      <div class="site-container">
-        <BenefitRail />
-      </div>
     </section>
+
+    <div class="site-container">
+      <BenefitRail />
+    </div>
 
     <Walkthrough
       id="features"
@@ -117,5 +120,6 @@ const followStages = [
       reverse
       alternate
     />
+    <DownloadSection href={appStoreUrl} />
   </main>
 </BaseLayout>

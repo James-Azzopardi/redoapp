@@ -1,4 +1,6 @@
 ---
+import { appStoreUrl } from '../data/site';
+
 interface Props {
   current?: 'home' | 'privacy';
 }
@@ -14,13 +16,25 @@ const { current } = Astro.props;
     </a>
 
     <nav class="site-nav" aria-label="Primary navigation">
-      <a href="/#features">Features</a>
+      <a class="site-nav__features" href="/#features">Features</a>
       <a
+        class="site-nav__privacy"
         href="/privacy/"
         aria-current={current === 'privacy' ? 'page' : undefined}
       >
         Privacy
       </a>
+      {
+        appStoreUrl ? (
+          <a class="button-primary site-nav__download" href={appStoreUrl}>
+            Download
+          </a>
+        ) : (
+          <button class="button-primary site-nav__download" type="button" disabled>
+            Download
+          </button>
+        )
+      }
     </nav>
   </div>
 </header>
